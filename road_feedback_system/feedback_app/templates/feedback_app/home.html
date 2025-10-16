@@ -1,0 +1,9 @@
+{% extends 'feedback_app/base.html' %}
+
+{% block content %}
+<div class="home-container">
+    <h1>Welcome to FixMyRoad</h1>
+    <p>Help us improve road conditions by submitting your feedback with images and details.</p>
+    <a href="{% url 'feedback_form' %}" class="btn">Give Feedback</a>
+</div>
+{% endblock %}

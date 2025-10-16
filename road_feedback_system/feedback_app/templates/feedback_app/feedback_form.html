@@ -1,0 +1,32 @@
+{% extends 'feedback_app/base.html' %}
+
+{% block content %}
+<div class="form-container">
+    <h2>Submit Your Feedback</h2>
+    <form method="POST" action="" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        <label for="name">Your Name:</label>
+        <input type="text" id="name" name="name" placeholder="Enter your name" required>
+
+        <label for="road">Road Name / Location:</label>
+        <input type="text" id="road" name="road" placeholder="Enter road/location" required>
+
+        <label for="condition">Condition:</label>
+        <select id="condition" name="condition" required>
+            <option value="">--Select--</option>
+            <option value="good">Good</option>
+            <option value="average">Average</option>
+            <option value="bad">Bad</option>
+        </select>
+
+        <label for="description">Description (Optional):</label>
+        <textarea id="description" name="description" placeholder="Add extra details..."></textarea>
+
+        <label for="image">Upload an Image (Optional):</label>
+        <input type="file" id="image" name="image" accept="image/*">
+
+        <button type="submit">Submit Feedback</button>
+    </form>
+</div>
+{% endblock %}

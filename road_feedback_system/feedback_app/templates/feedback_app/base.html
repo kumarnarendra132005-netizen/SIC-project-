@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FixMyRoad</title>
+
+    <!-- Link to Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <link rel="stylesheet" href="{% static 'feedback_app/css/main.css' %}">
+</head>
+<body>
+    <header>
+        <div class="navbar-left">
+            <h1>FixMyRoad</h1>
+        </div>
+        <div class="navbar-right">
+            <nav>
+                <ul>
+                    <li><a href="{% url 'home' %}">Home</a></li>
+                    <li><a href="{% url 'recent_feedbacks' %}">Recent Feedbacks</a></li>
+                    <li><a href="{% url 'feedback_form' %}">Give Feedback</a></li>
+                </ul>
+            </nav>
+            <!-- Admin Icon -->
+            <a href="/admin/" class="admin-logo" title="Go to Admin Panel">
+                <i class="fas fa-user-shield"></i>
+            </a>
+        </div>
+    </header>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer>
+        <p>&copy; 2025 FixMyRoad. All Rights Reserved.</p>
+    </footer>
+</body>
+</html>

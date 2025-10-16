@@ -1,0 +1,23 @@
+{% extends 'feedback_app/base.html' %}
+
+{% block content %}
+<div class="recent-feedbacks-container">
+    <h2>Recent Feedbacks</h2>
+    <div class="feedback-grid">
+        {% for feedback in feedbacks %}
+        <div class="feedback-card">
+            {% if feedback.image %}
+            <img src="{{ feedback.image.url }}" alt="Feedback image">
+            {% endif %}
+            <h3>{{ feedback.name }}</h3>
+            <p><strong>Road:</strong> {{ feedback.road }}</p>
+            <p><strong>Condition:</strong> {{ feedback.condition }}</p>
+            <p>{{ feedback.description|truncatewords:20 }}</p>
+            <small>{{ feedback.submitted_at|date:"M d, Y H:i" }}</small>
+        </div>
+        {% empty %}
+        <p>No feedbacks yet.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
